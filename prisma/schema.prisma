@@ -1,0 +1,174 @@
+model VoiceInterview {
+  id            String   @id @default(cuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id])
+  jobPosition   String
+  jobDescription String
+  duration      Int
+  questionsList Json
+  feedback      String?  // JSON string or null
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([userId])
+}
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum DemandLevel {
+  HIGH
+  MEDIUM
+  LOW
+}
+
+enum MarketOutlook {
+  POSITIVE
+  NEUTRAL
+  NEGATIVE
+}
+
+
+
+model User {
+  id          String  @id @default(uuid())
+  clerkUserId String  @unique // clerk user id
+  email       String  @unique
+  name        String?
+  imageUrl    String?
+  industry    String? // Changed to String
+  specializations String[] // New field for sub-industries
+
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+
+  // Profile fields
+  bio        String?
+  experience Int?       // Years of experience
+  skills     String[]   // Array of skills
+
+  // Streak tracking
+  currentStreak   Int       @default(0)
+  longestStreak   Int       @default(0)
+  lastActiveDate  DateTime?
+
+  assessments Assessment[]
+  resumes     Resume[]
+  coverLetter CoverLetter[]
+  courses     Course[]
+  voiceInterviews VoiceInterview[]
+
+}
+
+
+
+model Assessment {
+  id             String   @id @default(cuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id])
+  quizScore      Float    // Overall quiz score
+  questions      Json[]   // Array of (question, answer, userAnswer, isCorrect)
+  category       String   // "Technical", "Behavioral", etc.
+  improvementTip String?  // AI-generated improvement tip
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([userId])
+}
+
+
+
+
+model Resume {
+  id        String   @id @default(cuid())
+  title     String   @default("Untitled")
+  userId    String     // One-to-many relation: a user can have multiple resumes
+  user      User     @relation(fields: [userId], references: [id])
+  content   String   @db.Text  // Markdown content
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+
+model CoverLetter {
+ id               String    @id @default(cuid())
+ userId           String
+ user             User      @relation(fields: [userId], references: [id])
+ content          String    // Markdown content
+ jobDescription   String?
+ companyName      String    // Name of the company applying to
+ position         String    // Position applying for
+ createdAt        DateTime  @default(now())
+ updatedAt        DateTime  @updatedAt
+
+ @@index([userId])
+}
+
+
+
+
+
+model IndustryInsight {
+  id               String         @id @default(cuid())
+  industry         String         @unique
+
+  salaryRanges     Json[]
+  growthRate       Float
+  demandLevel      DemandLevel    @default(MEDIUM)
+  topSkills        String[]
+  marketOutlook    MarketOutlook  @default(NEUTRAL)
+  keyTrends        String[]
+  recommendedSkills String[]
+  lastUpdated      DateTime       @default(now())
+  nextUpdate       DateTime
+
+  @@index([industry])
+}
+
+model Course {
+  id              String   @id @default(cuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id])
+  title           String
+  description     String
+  category        String
+  difficulty      String
+  duration        String
+  chapters        Int
+  rating          Float?   // AI-evaluated course quality rating (1.0-5.0)
+  roadmap         String   // markdown content
+  progress        Json     @default("[]") // chapter-level booleans
+  sectionProgress Json     @default("[]") // 2D booleans for sections
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  certificate     Certificate?
+
+  @@index([userId])
+}
+
+model Certificate {
+  id           String   @id @default(cuid())
+  courseId     String   @unique
+  course       Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  userId       String
+  courseName   String   // Snapshot of course title at time of completion
+  userName     String   // Snapshot of user name at time of completion
+  issueDate    DateTime @default(now())
+  createdAt    DateTime @default(now())
+
+  @@index([userId])
+}
+
