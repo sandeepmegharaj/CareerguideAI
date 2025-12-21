@@ -1,41 +1,45 @@
-<<<<<<< HEAD
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+AI Career Guidance Platform
 
-## Getting Started
+🚀 Live Demo: https://ai-career-guidance-lyart.vercel.app/
 
-First, run the development server:
+Overview:
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+The AI Career Guidance Platform helps students and job seekers become industry-ready by analyzing career readiness, identifying skill gaps, and generating personalized learning paths.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Key Features:
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Career Readiness Analysis
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Industry trend insights
 
-## Learn More
+ATS-based resume evaluation
 
-To learn more about Next.js, take a look at the following resources:
+Technical and non-technical skill-gap detection
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+AI-Based Interview Module (MVP)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Real-world interview simulation
 
-## Deploy on Vercel
+Role-specific and time-bound interviews
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Automated evaluation of user responses
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-=======
-# CareerguideAI
-AI powered career guide web application with robust features
->>>>>>> cdeb8d70bbb91ad270c9b46e99f78fecb0a47e50
+Personalized Learning Paths
+
+Chapter-wise structured content
+
+Generated automatically from interview insights
+
+Focused on clarity and time efficiency
+
+Dynamic Course Generation (USP)
+
+Custom learning courses based on individual weaknesses
+
+Tech stack:
+
+Frontend: React.js
+
+Backend: Next.js
+
+Database: PostgreSQL with Prisma ORM
